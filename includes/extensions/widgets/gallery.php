@@ -97,7 +97,7 @@ class Gallery_Widget {
 
 			// A callback returns the text literally. A plain replacement string would
 			// treat "$0" or "\0" in a page title as a back-reference to the match.
-			$content = preg_replace_callback(
+			$labelled = preg_replace_callback(
 				'/<div class="elementor-gallery__container"/',
 				function () use ( $group_label ) {
 					return '<div role="group" aria-label="' . esc_attr( $group_label ) . '" class="elementor-gallery__container"';
@@ -105,10 +105,15 @@ class Gallery_Widget {
 				$content,
 				1
 			);
+
+			// A regex engine error returns null. Keep the original HTML rather than blank the widget.
+			if ( null !== $labelled ) {
+				$content = $labelled;
+			}
 		}
 
 		// Find every image in the gallery, then label the ones that have no alt text.
-		$image_tag = '/<div\b[^>]*\belementor-gallery-item__image\b[^>]*>/';
+		$image_tag = '/<div\b[^>]*(?<![\w-])elementor-gallery-item__image(?![\w-])[^>]*>/';
 		$total     = preg_match_all( $image_tag, $content );
 		$position  = 0;
 
@@ -116,14 +121,14 @@ class Gallery_Widget {
 			return $content;
 		}
 
-		return preg_replace_callback(
+		$labelled = preg_replace_callback(
 			$image_tag,
 			function ( $matches ) use ( &$position, $total, $title ) {
 				++$position;
 				$tag = $matches[0];
 
 				// Keep any label that already has text (the image's real alt text).
-				if ( preg_match( '/\baria-label="\s*[^"\s][^"]*"/', $tag ) ) {
+				if ( preg_match( '/(?<![\w-])aria-label="\s*[^"\s][^"]*"/', $tag ) ) {
 					return $tag;
 				}
 
@@ -145,9 +150,9 @@ class Gallery_Widget {
 				$attr = 'aria-label="' . esc_attr( $label ) . '"';
 
 				// Replace the empty label if there is one, otherwise add it.
-				if ( preg_match( '/\baria-label="[^"]*"/', $tag ) ) {
+				if ( preg_match( '/(?<![\w-])aria-label="[^"]*"/', $tag ) ) {
 					return preg_replace_callback(
-						'/\baria-label="[^"]*"/',
+						'/(?<![\w-])aria-label="[^"]*"/',
 						function () use ( $attr ) {
 							return $attr;
 						},
@@ -161,6 +166,8 @@ class Gallery_Widget {
 			},
 			$content
 		);
+
+		return ( null !== $labelled ) ? $labelled : $content;
 	}
 }
 new Gallery_Widget();
