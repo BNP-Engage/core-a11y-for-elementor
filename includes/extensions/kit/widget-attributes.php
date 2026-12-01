@@ -177,7 +177,7 @@ class Widget_Attributes_Tab extends Tab_Base {
 
 		// Row title: "Gallery · role: group". The map lets the title show the widget name, not its slug.
 		// A rule that cannot be applied says so in its title, so it is not mistaken for a working one.
-		$title_field = '<# var widgets = ' . wp_json_encode( $widgets ) . '; var name = ( "custom" === attribute ) ? custom_attribute : attribute;'
+		$title_field = '<# var widgets = ' . wp_json_encode( $widgets, JSON_HEX_TAG | JSON_HEX_AMP ) . '; var name = ( "custom" === attribute ) ? ( custom_attribute || "" ) : attribute;'
 			. ' var applied = widget && value && /^(role|aria-[a-z]+)$/i.test( ( name || "" ).trim() ); #>'
 			// Double braces escape the output. Values are typed by editors, so never print them raw.
 			. '{{ widgets[ widget ] || "' . esc_js( __( 'New rule', 'core-a11y-for-elementor' ) ) . '" }} · {{ name }}: {{ value }}'
@@ -231,12 +231,17 @@ class Widget_Attributes_Tab extends Tab_Base {
 		}
 
 		foreach ( $raw as $row ) {
-			$widget    = isset( $row['widget'] ) ? sanitize_key( $row['widget'] ) : '';
-			$attribute = isset( $row['attribute'] ) ? $row['attribute'] : '';
-			$value     = isset( $row['value'] ) ? trim( wp_strip_all_tags( $row['value'] ) ) : '';
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+
+			// Saved data can be anything, so only strings are accepted.
+			$widget    = isset( $row['widget'] ) && is_string( $row['widget'] ) ? sanitize_key( $row['widget'] ) : '';
+			$attribute = isset( $row['attribute'] ) && is_string( $row['attribute'] ) ? $row['attribute'] : '';
+			$value     = isset( $row['value'] ) && is_string( $row['value'] ) ? trim( wp_strip_all_tags( $row['value'] ) ) : '';
 
 			if ( 'custom' === $attribute ) {
-				$attribute = isset( $row['custom_attribute'] ) ? $row['custom_attribute'] : '';
+				$attribute = isset( $row['custom_attribute'] ) && is_string( $row['custom_attribute'] ) ? $row['custom_attribute'] : '';
 			}
 
 			$attribute = strtolower( trim( $attribute ) );
