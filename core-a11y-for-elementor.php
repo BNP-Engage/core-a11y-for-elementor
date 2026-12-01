@@ -336,6 +336,9 @@ if (!class_exists('Core_A11Y_For_Elementor_Main')) {
       // Theme Styles - Typography
       require_once(__DIR__ . '/includes/extensions/kit/typography.php');
 
+      // Site Settings - Widget Attributes
+      require_once(__DIR__ . '/includes/extensions/kit/widget-attributes.php');
+
     }
 
     /**
