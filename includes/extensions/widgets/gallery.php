@@ -95,9 +95,13 @@ class Gallery_Widget {
 				$title
 			);
 
-			$content = preg_replace(
+			// A callback returns the text literally. A plain replacement string would
+			// treat "$0" or "\0" in a page title as a back-reference to the match.
+			$content = preg_replace_callback(
 				'/<div class="elementor-gallery__container"/',
-				'<div role="group" aria-label="' . esc_attr( $group_label ) . '" class="elementor-gallery__container"',
+				function () use ( $group_label ) {
+					return '<div role="group" aria-label="' . esc_attr( $group_label ) . '" class="elementor-gallery__container"';
+				},
 				$content,
 				1
 			);
@@ -142,10 +146,18 @@ class Gallery_Widget {
 
 				// Replace the empty label if there is one, otherwise add it.
 				if ( preg_match( '/\baria-label="[^"]*"/', $tag ) ) {
-					return preg_replace( '/\baria-label="[^"]*"/', $attr, $tag, 1 );
+					return preg_replace_callback(
+						'/\baria-label="[^"]*"/',
+						function () use ( $attr ) {
+							return $attr;
+						},
+						$tag,
+						1
+					);
 				}
 
-				return preg_replace( '/>$/', ' ' . $attr . '>', $tag, 1 );
+				// No label on the tag yet: insert before the closing ">" (plain string, no regex).
+				return substr( $tag, 0, -1 ) . ' ' . $attr . '>';
 			},
 			$content
 		);
