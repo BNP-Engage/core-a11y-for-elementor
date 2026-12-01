@@ -4,7 +4,7 @@ Tags: accessibility, a11y, accessible, elementor, elementor addons
 Requires at least: 5.4
 Tested up to: 6.9.4
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,9 @@ If you need further assistance, we may able to help. You can [request a free web
 4. You will now begin to see the new settings in the Elementor site settings and widgets.
 
 == Changelog ==
+
+= 1.3.0 - 2026-12-01 =
+* New: "Label Images for Screen Readers" option for the Elementor Pro Gallery widget. It names the gallery and gives every image a label: its alt text, or "Page title, photo 1 of 3" when there is none (off by default)
 
 = 1.2.0 - 2026-11-16 =
 * New: Play/pause button for sections and containers with a Vimeo, YouTube or hosted background video (on by default; hidden when the video is hidden for reduced motion)
