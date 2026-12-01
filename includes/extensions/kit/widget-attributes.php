@@ -179,7 +179,8 @@ class Widget_Attributes_Tab extends Tab_Base {
 		// A rule that cannot be applied says so in its title, so it is not mistaken for a working one.
 		$title_field = '<# var widgets = ' . wp_json_encode( $widgets ) . '; var name = ( "custom" === attribute ) ? custom_attribute : attribute;'
 			. ' var applied = widget && value && /^(role|aria-[a-z]+)$/i.test( ( name || "" ).trim() ); #>'
-			. '{{{ widgets[ widget ] || "' . esc_js( __( 'New rule', 'core-a11y-for-elementor' ) ) . '" }}} · {{{ name }}}: {{{ value }}}'
+			// Double braces escape the output. Values are typed by editors, so never print them raw.
+			. '{{ widgets[ widget ] || "' . esc_js( __( 'New rule', 'core-a11y-for-elementor' ) ) . '" }} · {{ name }}: {{ value }}'
 			. '<# if ( ! applied ) { #> (' . esc_js( __( 'not applied', 'core-a11y-for-elementor' ) ) . ')<# } #>';
 
 		$this->add_control(
