@@ -2,7 +2,7 @@
 /*
  * Plugin Name:       Core A11Y - Accessibility for Elementor
  * Description:       An extension for Elementor and Elementor Pro which adds additional functionality to help fix accessibility issues.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 5.2
  * Requires PHP:      7.4
  * Author:            BNP Engage
@@ -38,7 +38,7 @@ if (!class_exists('Core_A11Y_For_Elementor_Main')) {
      * @since 1.0.0
      * @var string The addon version.
      */
-    const VERSION = '1.2.0';
+    const VERSION = '1.3.0';
 
     /**
      * Minimum Elementor Version
@@ -361,6 +361,9 @@ if (!class_exists('Core_A11Y_For_Elementor_Main')) {
 
       // Widget - Image
       require_once(__DIR__ . '/includes/extensions/widgets/image.php');
+
+      // Widget - Gallery
+      require_once(__DIR__ . '/includes/extensions/widgets/gallery.php');
 
       // Widget - Image Carousel
       require_once(__DIR__ . '/includes/extensions/widgets/image-carousel.php');
