@@ -362,6 +362,9 @@ if (!class_exists('Core_A11Y_For_Elementor_Main')) {
       // Widget - Image
       require_once(__DIR__ . '/includes/extensions/widgets/image.php');
 
+      // Widget - Gallery
+      require_once(__DIR__ . '/includes/extensions/widgets/gallery.php');
+
       // Widget - Image Carousel
       require_once(__DIR__ . '/includes/extensions/widgets/image-carousel.php');
 
