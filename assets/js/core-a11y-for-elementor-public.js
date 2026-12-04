@@ -264,7 +264,7 @@
 
     function labelLandmark(lm) {
       if (lm.hasAttribute('aria-label') || lm.hasAttribute('aria-labelledby')) return;
-      var selector = lm.matches('article') ? 'h2, h3, h4, h5, h6' : 'h2';
+      var selector = lm.matches('article') ? 'h2, h3, h4, h5, h6' : 'h1, h2, h3, h4, h5, h6';
       var headings = lm.querySelectorAll(selector);
       for (var i = 0; i < headings.length; i++) {
         var h = headings[i];
